@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xin Lỗi Em</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 280px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #d63384;
+      font-size: 24px;
+      text-shadow: 1px 1px 2px #fff;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    #agree {
+      background: #ffb6c1;
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    #agree:hover {
+      background: #ff9bb0;
+      transform: scale(1.1);
+    }
+
+    #disagree {
+      background: #ff4d6d;
+      color: white;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.5);
+    }
+
+    #disagree:hover {
+      background: #e63950;
+    }
+  </style>
+</head>
+<body>
+<img src="aset/meme-meo-khoc-18.jpg" alt="Mèo khóc">
+  <h2>Bé Uyn tha lỗi cho anh nhaaa ? 🥺</h2>
+  <div class="buttons">
+    <button id="agree">Okee tha 💖</button>
+    <button id="disagree">Có cái loz 💔</button>
+  </div>
+
+  <script>
+    // Lấy giá trị size từ localStorage hoặc đặt mặc định
+    let agreeSize = parseInt(localStorage.getItem("agreeSize")) || 18;
+    let disagreeSize = parseInt(localStorage.getItem("disagreeSize")) || 18;
+
+    const agreeBtn = document.getElementById("agree");
+    const disagreeBtn = document.getElementById("disagree");
+
+    // Cập nhật kích thước ban đầu
+    agreeBtn.style.fontSize = agreeSize + "px";
+    disagreeBtn.style.fontSize = disagreeSize + "px";
+
+    // Khi bấm Đồng ý
+    agreeBtn.addEventListener("click", function() {
+      alert("Anh iu bé Uyn nhìu nhắmmmmmmmm❤️");
+      localStorage.removeItem("agreeSize");
+      localStorage.removeItem("disagreeSize");
+    });
+
+    // Khi bấm Không đồng ý
+    disagreeBtn.addEventListener("click", function() {
+      // tăng size Đồng ý
+      agreeSize += 6;
+      // giảm size Không đồng ý nhưng không nhỏ hơn 6px
+      disagreeSize = Math.max(6, disagreeSize - 3);
+
+      // Lưu lại
+      localStorage.setItem("agreeSize", agreeSize);
+      localStorage.setItem("disagreeSize", disagreeSize);
+
+      // Cập nhật ngay
+      agreeBtn.style.fontSize = agreeSize + "px";
+      disagreeBtn.style.fontSize = disagreeSize + "px";
+    });
+  </script>
+</body>
+</html>
